@@ -1,0 +1,155 @@
+/* =========================================================
+   Shri Shyam Alankar Pvt Ltd. - Simple Elegant Logo Loader
+   ========================================================= */
+
+.lx-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #003049 0%, #00232f 65%, #001822 100%);
+  color: #fff5e6;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.lx-preloader.is-exiting,
+.lx-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lx-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.lx-logo-box {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: #fff5e6;
+  padding: 10px;
+  border: 2.5px solid #d9a441;
+  box-shadow: 0 0 0 8px rgba(217, 164, 65, 0.14), 0 14px 36px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  animation: lxLogoPulse 2.2s ease-in-out infinite;
+}
+
+.lx-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lx-brand {
+  margin: 0 0 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff5e6;
+}
+
+.lx-tagline {
+  margin: 0 0 24px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 600;
+  color: #d9a441;
+}
+
+.lx-progress-wrap {
+  width: min(240px, 74vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lx-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 245, 230, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lx-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d9a441 0%, #f47721 100%);
+  border-radius: 999px;
+  transition: width 0.16s ease-out;
+}
+
+.lx-progress-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: rgba(255, 245, 230, 0.72);
+}
+
+.lx-pct {
+  color: #d9a441;
+  font-weight: 700;
+}
+
+.lx-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.lx-audio-btn,
+.lx-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 24, 34, 0.7);
+  border: 1px solid rgba(217, 164, 65, 0.45);
+  color: #fff5e6;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lx-audio-btn svg {
+  width: 14px;
+  height: 14px;
+  color: #d9a441;
+}
+
+body.is-preloading {
+  overflow: hidden;
+}
+
+@keyframes lxLogoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@media (max-width: 600px) {
+  .lx-logo-box {
+    width: 106px;
+    height: 106px;
+  }
+}

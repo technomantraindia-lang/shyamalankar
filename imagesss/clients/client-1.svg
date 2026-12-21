@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04425E"/>
+      <stop offset="100%" stop-color="#001F2D"/>
+    </linearGradient>
+    <linearGradient id="skin1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E3A981"/>
+      <stop offset="100%" stop-color="#C6865C"/>
+    </linearGradient>
+    <linearGradient id="kurta1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="100%" stop-color="#E8D2B5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="450" fill="url(#bg1)"/>
+  <circle cx="200" cy="180" r="150" fill="#D9A441" opacity="0.12"/>
+  <!-- Shoulders / Kurta & Gold Stole -->
+  <path d="M55 450 C65 340, 120 305, 200 305 C280 305, 335 340, 345 450 Z" fill="url(#kurta1)"/>
+  <path d="M145 312 L175 450 L135 450 L110 330 Z" fill="#D9A441" opacity="0.88"/>
+  <path d="M255 312 L225 450 L265 450 L290 330 Z" fill="#D9A441" opacity="0.88"/>
+  <!-- Neck -->
+  <rect x="174" y="255" width="52" height="62" rx="22" fill="url(#skin1)"/>
+  <!-- Ears -->
+  <ellipse cx="136" cy="195" rx="12" ry="20" fill="#C6865C"/>
+  <ellipse cx="264" cy="195" rx="12" ry="20" fill="#C6865C"/>
+  <!-- Head -->
+  <ellipse cx="200" cy="188" rx="64" ry="78" fill="url(#skin1)"/>
+  <!-- Hair -->
+  <path d="M136 178 C134 115, 170 96, 204 98 C242 100, 266 122, 264 178 C252 142, 224 134, 200 134 C174 134, 148 144, 136 178 Z" fill="#231F20"/>
+  <!-- Tilak -->
+  <path d="M196 152 L200 164 L204 152" fill="none" stroke="#F47721" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Eyes & Brows -->
+  <path d="M162 174 Q175 168 186 174" fill="none" stroke="#231F20" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M214 174 Q225 168 238 174" fill="none" stroke="#231F20" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="174" cy="188" r="4.8" fill="#1D1A1A"/>
+  <circle cx="226" cy="188" r="4.8" fill="#1D1A1A"/>
+  <!-- Glasses -->
+  <rect x="155" y="176" width="38" height="24" rx="7" fill="none" stroke="#D9A441" stroke-width="2.2"/>
+  <rect x="207" y="176" width="38" height="24" rx="7" fill="none" stroke="#D9A441" stroke-width="2.2"/>
+  <line x1="193" y1="186" x2="207" y2="186" stroke="#D9A441" stroke-width="2.2"/>
+  <!-- Warm Smile & Mustache -->
+  <path d="M180 222 Q200 215 220 222" fill="none" stroke="#3B302E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M184 233 Q200 243 216 233" fill="none" stroke="#8E4E3B" stroke-width="3" stroke-linecap="round"/>
+</svg>

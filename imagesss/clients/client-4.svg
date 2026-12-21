@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#054560"/>
+      <stop offset="100%" stop-color="#00232F"/>
+    </linearGradient>
+    <linearGradient id="skin4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5AD84"/>
+      <stop offset="100%" stop-color="#C8875D"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="450" fill="url(#bg4)"/>
+  <circle cx="200" cy="180" r="150" fill="#D9A441" opacity="0.12"/>
+  <!-- Saffron Kurta & Shawl -->
+  <path d="M55 450 C68 340, 122 308, 200 308 C278 308, 332 340, 345 450 Z" fill="#F47721"/>
+  <path d="M136 312 L175 450 L125 450 L98 338 Z" fill="#FFF5E6" opacity="0.9"/>
+  <rect x="174" y="256" width="52" height="58" rx="22" fill="url(#skin4)"/>
+  <ellipse cx="200" cy="188" rx="62" ry="76" fill="url(#skin4)"/>
+  <path d="M138 176 C138 116, 170 100, 200 100 C230 100, 262 116, 262 176 C248 142, 224 134, 200 134 C176 134, 152 142, 138 176 Z" fill="#231F20"/>
+  <path d="M196 152 L200 164 L204 152" fill="none" stroke="#FFF5E6" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="174" cy="188" r="4.5" fill="#1D1A1A"/>
+  <circle cx="226" cy="188" r="4.5" fill="#1D1A1A"/>
+  <path d="M184 228 Q200 238 216 228" fill="none" stroke="#8E4E3B" stroke-width="3" stroke-linecap="round"/>
+</svg>

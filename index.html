@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Shyam Alankar Pvt Ltd. | Quality is our goodwill ®</title>
+  <meta name="description"
+    content="Established in 1979, Shri Shyam Alankar Pvt Ltd. is an Ahmedabad-based wholesaler and manufacturer of traditional religious clothing, poshak, and devotional accessories." />
+
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display for regal headings + Plus Jakarta Sans for crisp UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="preloader.css" />
+</head>
+
+<body class="is-preloading">
+  <!-- ================= SIMPLE LOGO LOADING SCREEN ================= -->
+  <div class="lx-preloader" id="divinePreloader" role="status" aria-live="polite"
+    aria-label="Loading Shri Shyam Alankar Pvt Ltd.">
+    <div class="lx-center">
+      <div class="lx-logo-box">
+        <img src="imagesss/logo.png" alt="Shri Shyam Alankar Pvt Ltd. Logo" />
+      </div>
+
+      <h1 class="lx-brand">SHRI SHYAM ALANKAR PVT LTD.</h1>
+      <p class="lx-tagline">“Quality is our goodwill®”</p>
+
+      <div class="lx-progress-wrap">
+        <div class="lx-progress-track">
+          <div class="lx-progress-fill" id="lxProgressFill"></div>
+        </div>
+        <div class="lx-progress-meta">
+          <span id="lxStatus">Crafted Since 1979</span>
+          <span class="lx-pct" id="lxPct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <audio id="divineAudio" src="jai_shri_krishna.mp3" preload="auto"></audio>
+    <div class="lx-controls">
+      <button type="button" class="lx-audio-btn" id="dpAudioBtn" aria-label="Toggle Divine Sound">
+        <svg id="dpIconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="dpIconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="dpAudioLabel">Enable Sound</span>
+      </button>
+
+      <button type="button" class="lx-skip-btn" id="dpSkipBtn">Skip &rarr;</button>
+    </div>
+  </div>
+  <!-- ================= TOP UTILITY BAR ================= -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <div class="top-bar__left">
+        <a href="https://maps.app.goo.gl/QgX1nm4bdTcD9SCZA?g_st=ac" target="_blank" rel="noopener noreferrer"
+          class="top-bar__item" title="View Location on Google Maps">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Ahmedabad, Gujarat, India</span>
+        </a>
+
+        <span class="top-bar__divider" aria-hidden="true">|</span>
+
+        <div class="top-bar__item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg>
+          <a href="tel:7990103698" class="top-bar__link">7990103698</a>
+          <span class="top-bar__sep">|</span>
+          <a href="tel:9712857437" class="top-bar__link">9712857437</a>
+        </div>
+
+        <span class="top-bar__divider hide-md" aria-hidden="true">|</span>
+
+        <div class="top-bar__item hide-md">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <a href="mailto:suhag5894@yahoo.com" class="top-bar__link">suhag5894@yahoo.com</a>
+          <span class="top-bar__sep">|</span>
+          <a href="mailto:sm9428115577@gmail.com" class="top-bar__link">sm9428115577@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="top-bar__right">
+        <a href="https://www.instagram.com/shri_shyam_alanakr_2010?gwpx=MTR3cDMzcTc4ZGtsZA==" target="_blank"
+          rel="noopener noreferrer" class="top-bar__item top-bar__social"
+          aria-label="Follow Shri Shyam Alankar on Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Follow Us</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CURVED HEADER / NAVBAR ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <!-- Brand Logo & Name -->
+      <a href="#home" class="brand" aria-label="Shri Shyam Alankar Pvt Ltd. Home">
+        <div class="brand__logo-wrap">
+          <img src="imagesss/logo.png" alt="Shri Shyam Alankar Logo" class="brand__logo" />
+        </div>
+        <div class="brand__text">
+          <span class="brand__name">SHRI SHYAM<br />ALANKAR PVT LTD.</span>
+          <span class="brand__tagline">“Quality is our goodwill ®”</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav" aria-label="Primary Navigation">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link is-active">Home</a></li>
+          <li><a href="#about" class="nav__link">About Us</a></li>
+          <li class="nav__dropdown">
+            <button type="button" class="nav__link nav__dropdown-btn" aria-expanded="false"
+              aria-controls="collectionsMenu">
+              <span>Collections</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown-menu" id="collectionsMenu">
+              <a href="products.html">All Products &amp; Designs</a>
+              <a href="products.html?category=laddu-gopal-vastra">Laddu Gopal Vastra</a>
+              <a href="products.html?category=laddu-gopal-fancy">Laddu Gopal Fancy</a>
+              <a href="products.html?category=mataji-vastra">Mataji Poshak &amp; Vastra</a>
+              <a href="products.html?category=hanumanji-vastra">Hanumanji Vastra</a>
+              <a href="products.html?category=ganpati-vastra">Ganpati Vastra</a>
+              <a href="products.html?category=mukut">Mukut &amp; Pagh</a>
+              <a href="products.html?category=mala">Mala, Kundal &amp; Shringar</a>
+            </div>
+          </li>
+          <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="searchToggle" aria-label="Search collections" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+
+        <a href="contact.html" class="btn btn--cta">
+          <span>GET IN TOUCH</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <button type="button" class="hamburger" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Curved Bottom Wave SVG (overlaps Hero Banner just like reference) -->
+    <div class="header__wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,18 C1180,44 920,40 720,24 C460,4 220,40 0,22 Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-overlay__box">
+      <form class="search-overlay__form" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Search Laddu Gopal Vastra, Mataji Poshak, Mukut..."
+          aria-label="Search products" />
+        <button type="submit" class="btn btn--cta">Search</button>
+        <button type="button" class="search-overlay__close" id="searchClose" aria-label="Close search">&times;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <div class="mobile-nav__inner">
+      <a href="index.html" class="mobile-nav__link is-active">Home</a>
+      <a href="coming-soon.html?section=about" class="mobile-nav__link">About Us</a>
+      <a href="products.html" class="mobile-nav__link">Products</a>
+      <a href="gallery.html" class="mobile-nav__link">Gallery</a>
+      <a href="contact.html" class="mobile-nav__link">Contact</a>
+      <div class="mobile-nav__meta">
+        <a href="tel:7990103698">7990103698</a>
+        <a href="tel:9712857437">9712857437</a>
+        <a href="mailto:suhag5894@yahoo.com">suhag5894@yahoo.com</a>
+        <a href="mailto:sm9428115577@gmail.com">sm9428115577@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO BANNER CAROUSEL ================= -->
+  <main id="home">
+    <section class="hero" id="heroCarousel" aria-label="Shri Shyam Alankar Hero Banner">
+      <div class="hero-slides">
+        <!-- Slide 1 -->
+        <div class="hero-slide is-active" data-slide="0">
+          <img
+            src="imagesss/banner .png"
+            alt="Laddu Gopal Poshak and Traditional Shringar by Shri Shyam Alankar Pvt Ltd."
+            class="hero__bg-img"
+          />
+          <div class="hero__scrim" aria-hidden="true"></div>
+          <div class="container hero__content-wrap">
+            <div class="hero__content">
+              <p class="hero__eyebrow">SHRI SHYAM ALANKAR PVT LTD.</p>
+              <h1 class="hero__title">
+                Timeless<br />
+                <span>Alankar</span> Collections
+              </h1>
+              <p class="hero__subtitle">
+                Traditional Poshak, Vastra &amp; Shringar — Since 1979
+              </p>
+              <div class="hero__actions">
+                <a href="#collections" class="btn btn--hero-primary">
+                  <span>Explore Collections</span>
+                  <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a href="#about" class="btn btn--hero-outline">
+                  <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  <span>Watch Our Story</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" data-slide="1" aria-hidden="true">
+          <img
+            src="imagesss/collections/image.png"
+            alt="Royal Krishna Mukut, Diamond Mala, and Designer Poshak Collection"
+            class="hero__bg-img"
+          />
+          <div class="hero__scrim" aria-hidden="true"></div>
+          <div class="container hero__content-wrap">
+            <div class="hero__content">
+              <p class="hero__eyebrow">FESTIVE &amp; TEMPLE SHRINGAR</p>
+              <h2 class="hero__title">
+                Divine<br />
+                <span>Poshak &amp; Mukut</span>
+              </h2>
+              <p class="hero__subtitle">
+                Handcrafted Mukut, Mala, Kundal &amp; Poshak Sets — Trusted by 1,500+ Clients
+              </p>
+              <div class="hero__actions">
+                <a href="#collections" class="btn btn--hero-primary">
+                  <span>View Shringar Range</span>
+                  <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a href="#contact" class="btn btn--hero-outline">Wholesale Inquiry</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Arrows & Dots -->
+      <button type="button" class="hero-nav hero-nav--prev" id="heroPrev" aria-label="Previous banner">&lsaquo;</button>
+      <button type="button" class="hero-nav hero-nav--next" id="heroNext" aria-label="Next banner">&rsaquo;</button>
+      <div class="hero-dots" id="heroDots" aria-label="Banner slide selector">
+        <button type="button" class="is-active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" data-slide="1" aria-label="Slide 2"></button>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US SECTION (AS PER REFERENCE IMAGE) ================= -->
+    <section class="about-section" id="about" aria-labelledby="aboutHeading">
+      <img src="imagesss/about section .png"
+        alt="Shri Shyam Alankar Pvt Ltd. Shop, Laddu Gopal, and Devotional Offerings" class="about-section__bg" />
+
+      <div class="container about-section__container">
+        <div class="about-content reveal">
+          <div class="about-eyebrow-row">
+            <span class="about-line"></span>
+            <span class="about-eyebrow">ABOUT US</span>
+            <span class="about-line"></span>
+          </div>
+
+          <h2 class="about-title" id="aboutHeading">
+            Shri Shyam Alankar <span>Pvt Ltd.</span>
+          </h2>
+
+          <div class="about-tagline-ribbon">
+            <span class="about-ornament" aria-hidden="true">&#10086;</span>
+            <span>“Quality is our goodwill ®”</span>
+            <span class="about-ornament" aria-hidden="true">&#10086;</span>
+          </div>
+
+          <p class="about-desc">
+            Established in <strong>1979</strong> and officially registered in <strong>2010</strong>, Shri Shyam Alankar
+            Pvt Ltd. is an Ahmedabad-based manufacturer and wholesaler trusted by <strong>1,500+ customers</strong>. We
+            specialize in beautifully crafted <em>vastra</em> (clothes), <em>alankar</em> (ornaments), divine toys, and
+            decorative items for God idol decoration—combining traditional Indian artistry with fine craftsmanship.
+          </p>
+
+          <!-- 4 Scalloped Feature Icons -->
+          <div class="about-icons-grid">
+            <div class="about-icon-item">
+              <div class="about-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l3 4 4-1-2 5 3 9H4l3-9-2-5 4 1 3-4z"></path>
+                  <path d="M7 11h10"></path>
+                </svg>
+              </div>
+              <span>Deity<br />Clothes</span>
+            </div>
+
+            <div class="about-icon-item">
+              <div class="about-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M19.07 4.93l-2.12 2.12m-9.9 9.9-2.12 2.12">
+                  </path>
+                </svg>
+              </div>
+              <span>Alankar &amp;<br />Accessories</span>
+            </div>
+
+            <div class="about-icon-item">
+              <div class="about-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="13" height="8" rx="2"></rect>
+                  <path d="M16 10h3l2 3v3h-5"></path>
+                  <circle cx="7" cy="17" r="2"></circle>
+                  <circle cx="17" cy="17" r="2"></circle>
+                </svg>
+              </div>
+              <span>Divine<br />Toys</span>
+            </div>
+
+            <div class="about-icon-item">
+              <div class="about-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 12a10 6 0 0 0-20 0Z"></path>
+                  <path d="M12 12v8a2 2 0 0 0 4 0"></path>
+                  <path d="M12 2v4"></path>
+                </svg>
+              </div>
+              <span>Decoration<br />Essentials</span>
+            </div>
+          </div>
+
+          <div class="about-cta-wrap">
+            <span class="about-flourish" aria-hidden="true"></span>
+            <a href="coming-soon.html?section=about" class="btn btn--about-cta">
+              <span>Know More About Us</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <span class="about-flourish about-flourish--right" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OUR COLLECTIONS SECTION (TEMPLE ARCH SHOWCASE) ================= -->
+    <section class="collections-section" id="collections" aria-labelledby="collectionsHeading">
+      <!-- Top Corner Temple Bells & Mandalas -->
+      <div class="col-bells col-bells--left" aria-hidden="true">
+        <svg class="col-bell" viewBox="0 0 36 86" fill="currentColor">
+          <rect x="17" y="0" width="2" height="36" opacity="0.85" />
+          <path d="M18 36c-7 0-11 6-12 17l-3.5 6h31l-3.5-6c-1-11-5-17-12-17z" />
+          <circle cx="18" cy="63" r="3.6" />
+        </svg>
+        <svg class="col-bell col-bell--sm" viewBox="0 0 36 86" fill="currentColor">
+          <rect x="17" y="0" width="2" height="22" opacity="0.85" />
+          <path d="M18 22c-6 0-9.5 5-10.5 15l-3 5h27l-3-5c-1-10-4.5-15-10.5-15z" />
+          <circle cx="18" cy="45" r="3.2" />
+        </svg>
+      </div>
+
+      <div class="col-bells col-bells--right" aria-hidden="true">
+        <svg class="col-bell col-bell--sm" viewBox="0 0 36 86" fill="currentColor">
+          <rect x="17" y="0" width="2" height="22" opacity="0.85" />
+          <path d="M18 22c-6 0-9.5 5-10.5 15l-3 5h27l-3-5c-1-10-4.5-15-10.5-15z" />
+          <circle cx="18" cy="45" r="3.2" />
+        </svg>
+        <svg class="col-bell" viewBox="0 0 36 86" fill="currentColor">
+          <rect x="17" y="0" width="2" height="36" opacity="0.85" />
+          <path d="M18 36c-7 0-11 6-12 17l-3.5 6h31l-3.5-6c-1-11-5-17-12-17z" />
+          <circle cx="18" cy="63" r="3.6" />
+        </svg>
+      </div>
+
+      <div class="container collections-container">
+        <!-- Centered Curved Video Showcase -->
+        <div class="collections-video-wrap reveal" id="gallery">
+          <div class="collections-video-frame">
+            <video class="collections-video" src="imagesss/gemini_generated_video_3ee5acf6-cleaned.mp4" autoplay muted
+              loop playsinline preload="auto"></video>
+          </div>
+        </div>
+
+        <div class="collections-header reveal">
+          <div class="collections-eyebrow-row">
+            <span class="collections-ornament" aria-hidden="true">&#10232;</span>
+            <span class="collections-eyebrow">OUR COLLECTIONS</span>
+            <span class="collections-ornament" aria-hidden="true">&#10233;</span>
+          </div>
+
+          <h2 class="collections-title" id="collectionsHeading">
+            Explore Our <span>Alankar &amp; Vastra</span> Range
+          </h2>
+
+          <div class="collections-lotus-divider" aria-hidden="true">
+            <span class="lotus-line"></span>
+            <svg class="lotus-icon" viewBox="0 0 32 24" fill="currentColor">
+              <path d="M16 2C13.5 7 12.5 11.5 16 17C19.5 11.5 18.5 7 16 2Z" />
+              <path d="M10 6C9.5 10.5 11 14.5 15.2 17.5C14.8 12.5 13 8.5 10 6Z" opacity="0.85" />
+              <path d="M22 6C22.5 10.5 21 14.5 16.8 17.5C17.2 12.5 19 8.5 22 6Z" opacity="0.85" />
+              <path d="M4 11C6 15 9.5 17.5 14.5 18.5C11.5 15 8.5 12.5 4 11Z" opacity="0.7" />
+              <path d="M28 11C26 15 22.5 17.5 17.5 18.5C20.5 15 23.5 12.5 28 11Z" opacity="0.7" />
+            </svg>
+            <span class="lotus-line"></span>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="collections-filters" role="tablist" aria-label="Collection Categories">
+            <button type="button" class="filter-pill is-active" data-filter="all">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>All Collections</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="vastra">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path
+                  d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+              </svg>
+              <span>Vastra &amp; Poshak (7)</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="shringar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M19.07 4.93l-2.12 2.12m-9.9 9.9-2.12 2.12" />
+              </svg>
+              <span>Shringar &amp; Alankar (13)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carousel Wrapper -->
+        <div class="collections-carousel reveal">
+          <button type="button" class="carousel-nav carousel-nav--prev" id="colPrev" aria-label="Previous collections">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="carousel-viewport" id="collectionsViewport">
+            <div class="carousel-track" id="collectionsTrack">
+              <!-- Temple-arch cards injected & animated by script.js -->
+            </div>
+          </div>
+
+          <button type="button" class="carousel-nav carousel-nav--next" id="colNext" aria-label="Next collections">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 3-Dot Pagination Indicator -->
+        <div class="collections-dots" id="collectionsDots" aria-hidden="true">
+          <span class="is-active"></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Bottom Deep Teal & Gold Wave -->
+      <div class="collections-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,18 C360,72 1080,72 1440,18 L1440,72 L0,72 Z" fill="#D9A441" opacity="0.7" />
+          <path d="M0,26 C360,78 1080,78 1440,26 L1440,72 L0,72 Z" fill="#003049" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS SECTION (LUXURY CARD GRID) ================= -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonialsHeading">
+      <div class="container testi-container">
+        <div class="testi-3col reveal">
+          <!-- Left Column: Summary & Avatar Stack -->
+          <div class="testi-left">
+            <span class="testi-badge-pill">
+              <span class="testi-dot" aria-hidden="true"></span>
+              CLIENT TESTIMONIALS
+            </span>
+
+            <h2 class="testi-heading" id="testimonialsHeading">
+              What Our Clients Say<br />
+              About <span>Shri Shyam</span>
+            </h2>
+
+            <span class="testi-gold-rule" aria-hidden="true"></span>
+
+            <div class="testi-avatar-stack" aria-hidden="true">
+              <img src="imagesss/clients/image.png" alt="" class="stack-circle stack-circle--img" />
+              <img src="imagesss/clients/image%20copy%203.png" alt="" class="stack-circle stack-circle--img" />
+              <img src="imagesss/clients/image%20copy.png" alt="" class="stack-circle stack-circle--img" />
+              <span class="stack-circle stack-circle--gold">1.5K+</span>
+            </div>
+
+            <h3 class="testi-stat-title">More Than 1,500+ Satisfied Clients</h3>
+            <p class="testi-stat-desc">
+              Trusted by over 1,500+ temples, retailers, and devotees across India, we take pride in delivering quality,
+              reliability, and long-term partnerships.
+            </p>
+          </div>
+
+          <!-- Center Column: Framed Showcase Photo with Offset Gold Corners -->
+          <div class="testi-center">
+            <div class="testi-photo-frame">
+              <span class="testi-corner testi-corner--tr" aria-hidden="true"></span>
+              <span class="testi-corner testi-corner--bl" aria-hidden="true"></span>
+              <img id="testiPhoto" src="imagesss/clients/image.png"
+                alt="Rajeshbhai Patel — Shri Shyam Alankar Client" class="testi-photo" />
+            </div>
+          </div>
+
+          <!-- Right Column: Quote, Author & Circular Arrows -->
+          <div class="testi-right" id="testiRight">
+            <blockquote class="testi-quote-block">
+              <span class="testi-quote-glyph" aria-hidden="true">&ldquo;</span>
+              <span id="testiQuoteText">
+                “We have been sourcing Laddu Gopal Vastra and festive Mukut sets from Shri Shyam Alankar for over 12
+                years. Their finishing, fabric richness, and timely Janmashtami dispatches are unmatched.”
+              </span>
+            </blockquote>
+
+            <div class="testi-progress-line" aria-hidden="true">
+              <span class="testi-progress-active" id="testiProgressBar"></span>
+            </div>
+
+            <div class="testi-right-footer">
+              <div class="testi-author-box">
+                <img id="testiAvatarImg" src="imagesss/clients/image.png" alt="Rajeshbhai Patel"
+                  class="testi-author-circle-img" />
+                <div>
+                  <strong id="testiName">Rajeshbhai Patel</strong>
+                  <span id="testiRole">Shringar Emporium, Ahmedabad</span>
+                </div>
+              </div>
+
+              <div class="testi-arrows">
+                <button type="button" class="testi-arrow-btn" id="testiPrev" aria-label="Previous testimonial">
+                  &larr;
+                </button>
+                <button type="button" class="testi-arrow-btn" id="testiNext" aria-label="Next testimonial">
+                  &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 46" preserveAspectRatio="none">
+          <path d="M0,12 Q720,46 1440,12" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.75" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT US SECTION ================= -->
+    <section class="contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact-header reveal">
+          <div class="testi-eyebrow-row">
+            <span class="testi-line"></span>
+            <span class="testi-eyebrow">GET IN TOUCH</span>
+            <span class="testi-line testi-line--r"></span>
+          </div>
+          <h2 class="testi-title" id="contactHeading">
+            Connect With <span>Shri Shyam Alankar</span>
+          </h2>
+          <p class="testi-subtitle">
+            Visit our Ahmedabad showroom or send us your wholesale &amp; custom poshak requirements.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <h4>Showroom &amp; Manufacturing Hub</h4>
+                <p>Shri Shyam Alankar Pvt Ltd., Ahmedabad, Gujarat, India</p>
+                <a href="https://maps.app.goo.gl/QgX1nm4bdTcD9SCZA?g_st=ac" target="_blank" rel="noopener noreferrer"
+                  class="contact-link">
+                  Open in Google Maps &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+              </div>
+              <div>
+                <h4>Phone &amp; Wholesale Desk</h4>
+                <p>
+                  <a href="tel:7990103698" class="contact-link">7990103698</a> &nbsp;|&nbsp;
+                  <a href="tel:9712857437" class="contact-link">9712857437</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>Email Addresses</h4>
+                <p>
+                  Primary: <a href="mailto:suhag5894@yahoo.com" class="contact-link">suhag5894@yahoo.com</a><br />
+                  Secondary: <a href="mailto:sm9428115577@gmail.com" class="contact-link">sm9428115577@gmail.com</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <h4>Follow Us on Instagram</h4>
+                <a href="https://www.instagram.com/shri_shyam_alanakr_2010?gwpx=MTR3cDMzcTc4ZGtsZA==" target="_blank"
+                  rel="noopener noreferrer" class="contact-link">
+                  @shri_shyam_alanakr_2010 &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <h3>Send an Inquiry</h3>
+            <div class="form-row">
+              <label>
+                <span>Your Name *</span>
+                <input type="text" name="name" required placeholder="Enter full name" />
+              </label>
+              <label>
+                <span>Phone / WhatsApp *</span>
+                <input type="tel" name="phone" required placeholder="e.g. 9876543210" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Email Address</span>
+                <input type="email" name="email" placeholder="you@example.com" />
+              </label>
+              <label>
+                <span>Category of Interest</span>
+                <select name="category">
+                  <option value="Laddu Gopal Vastra">Laddu Gopal Vastra &amp; Fancy</option>
+                  <option value="Mataji & Deity Poshak">Mataji, Hanumanji &amp; Ganpati Poshak</option>
+                  <option value="Shringar & Ornaments">Mukut, Mala, Pagh &amp; Shringar</option>
+                  <option value="Wholesale Bulk Order">Wholesale / Temple Bulk Order</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Message / Requirement *</span>
+              <textarea name="message" rows="4" required
+                placeholder="Share sizes, quantities, or festive collection details..."></textarea>
+            </label>
+            <button type="submit" class="btn btn--cta-primary btn--full">
+              <span>Send Inquiry</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+            <p class="form-feedback" id="contactFeedback" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA BANNER SECTION (BEFORE FOOTER) ================= -->
+    <section class="cta-section" id="cta" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-card__content">
+            <span class="cta-eyebrow">&#10042; WHOLESALE &amp; CUSTOM SHRINGAR &#10042;</span>
+            <h2 class="cta-title" id="ctaHeading">
+              Bring Timeless <span>Devotional Craft</span> to Your Store or Temple
+            </h2>
+            <p class="cta-desc">
+              Direct manufacturer pricing from Ahmedabad with custom sizing, festive collections, and reliable pan-India
+              delivery for 1,500+ happy clients.
+            </p>
+          </div>
+          <div class="cta-card__actions">
+            <a href="tel:7990103698" class="btn btn--cta-primary">
+              <span>Call 7990103698</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#collections" class="btn btn--cta-outline">Explore Collections</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SITE FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__col footer__col--brand">
+        <div class="footer__brand">
+          <img src="imagesss/logo.png" alt="Shri Shyam Alankar Logo" class="footer__logo" />
+          <div>
+            <strong>SHRI SHYAM ALANKAR PVT LTD.</strong>
+            <span>“Quality is our goodwill ®” &bull; Est. 1979</span>
+          </div>
+        </div>
+        <p class="footer__about">
+          Ahmedabad-based manufacturer &amp; wholesaler of traditional religious clothing, deity poshak, shringar, and
+          devotional accessories serving 1,500+ trusted clients.
+        </p>
+        <a href="https://www.instagram.com/shri_shyam_alanakr_2010?gwpx=MTR3cDMzcTc4ZGtsZA==" target="_blank"
+          rel="noopener noreferrer" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Follow on Instagram</span>
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Menu</h4>
+        <ul class="footer__menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="products.html">Product</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Collections</h4>
+        <ul class="footer__menu">
+          <li><a href="products.html?category=laddu-gopal-vastra">Laddu Gopal Vastra</a></li>
+          <li><a href="products.html?category=mataji-vastra">Mataji Poshak</a></li>
+          <li><a href="products.html?category=mukut">Mukut &amp; Pagh</a></li>
+          <li><a href="products.html?category=mala">Diamond Mala &amp; Shringar</a></li>
+          <li><a href="products.html?category=ganpati-vastra">Ganpati &amp; Hanumanji Vastra</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <ul class="footer__contact-list">
+          <li>
+            <a href="https://maps.app.goo.gl/QgX1nm4bdTcD9SCZA?g_st=ac" target="_blank" rel="noopener noreferrer">
+              Ahmedabad, Gujarat, India (Maps &rarr;)
+            </a>
+          </li>
+          <li><a href="tel:7990103698">7990103698</a> &nbsp;|&nbsp; <a href="tel:9712857437">9712857437</a></li>
+          <li><a href="mailto:suhag5894@yahoo.com">suhag5894@yahoo.com</a></li>
+          <li><a href="mailto:sm9428115577@gmail.com">sm9428115577@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p class="footer__copy">&copy; 2026 Shri Shyam Alankar Pvt Ltd. All rights reserved.</p>
+        <p class="footer__copy">Crafted with devotion &bull; Ahmedabad, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Heritage Details Modal (Triggered by "Know More About Us") -->
+  <div class="heritage-modal" id="heritageModal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="heritageModalTitle">
+    <div class="heritage-modal__card">
+      <button type="button" class="heritage-modal__close" id="closeHeritageModal"
+        aria-label="Close modal">&times;</button>
+      <span class="about-eyebrow">ESTABLISHED 1979 &bull; REGISTERED 2010</span>
+      <h3 id="heritageModalTitle">Shri Shyam Alankar Pvt Ltd.</h3>
+      <p>
+        With over four decades of experience and a trusted customer base of <strong>1,500+ customers</strong>, we are an
+        Ahmedabad-based wholesaler and manufacturer dedicated to quality products, attractive designs, and reliable
+        service.
+      </p>
+      <div class="heritage-modal__grid">
+        <div>
+          <h4>Vastra &amp; Poshak</h4>
+          <ul>
+            <li>Laddu Gopal Vastra &amp; Fancy</li>
+            <li>Mataji Poshak &amp; Chunari</li>
+            <li>Hanumanji Poshak</li>
+            <li>Radha Krishna Dress Sets</li>
+            <li>Ganpati Khesh &amp; Vastra</li>
+            <li>Ram Darbar Vastra &amp; Set</li>
+            <li>Photo Frame &amp; Chitraji Vastra</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Shringar &amp; Accessories</h4>
+          <ul>
+            <li>Pagdi, Pagh, Mukut &amp; Kalgi</li>
+            <li>Diamond Mala &amp; Chandrika</li>
+            <li>Tilak, Nath, Kundal &amp; Kesh</li>
+            <li>Kamarbandh, Kada, Payal &amp; Bansuri</li>
+            <li>Lalaji / Krishna Toys</li>
+            <li>Traditional Decorative Items</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="preloader.js"></script>
+  <script src="catalog-data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
