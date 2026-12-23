@@ -4,6 +4,7 @@ require_once __DIR__ . '/config.php';
 require_admin();
 
 $products = load_products();
+$categoriesList = load_categories();
 $flash = '';
 $flashType = 'success';
 
@@ -14,7 +15,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $action = (string)($_POST['action'] ?? '');
 
-        if ($action === 'add') {
+        if ($action === 'add_category') {
+            $catName = trim((string)($_POST['cat_name'] ?? ''));
+            $catGroupRaw = (string)($_POST['cat_group'] ?? 'vastra');
+            $catGroup = in_array($catGroupRaw, ['vastra', 'shringar', 'others'], true) ? $catGroupRaw : 'vastra';
+            $catSlug = make_slug($catName);
+
+            if ($catName === '') {
+                $flash = 'Please enter a category name.';
+                $flashType = 'error';
+            } else {
+                $exists = false;
+                foreach ($categoriesList as $c) {
+                    if (strtolower((string)$c['name']) === strtolower($catName)) {
+                        $exists = true;
+                        break;
+                    }
+                }
+                if ($exists) {
+                    $flash = 'Category already exists.';
+                    $flashType = 'error';
+                } else {
+                    $categoriesList[] = [
+                        'name' => $catName,
+                        'slug' => $catSlug,
+                        'group' => $catGroup
+                    ];
+                    save_categories($categoriesList);
+                    $flash = 'New category "' . $catName . '" added!';
+                }
+            }
+        } elseif ($action === 'delete_category') {
+            $delSlug = (string)($_POST['cat_slug'] ?? '');
+            $categoriesList = array_values(array_filter($categoriesList, fn($c) => ($c['slug'] ?? '') !== $delSlug));
+            save_categories($categoriesList);
+            $flash = 'Category removed.';
+        } elseif ($action === 'add') {
             $title = trim((string)($_POST['title'] ?? ''));
             $category = trim((string)($_POST['category'] ?? 'Laddu Gopal Vastra'));
             $sub = trim((string)($_POST['sub'] ?? 'Traditional Collection'));
@@ -104,14 +140,7 @@ $newCount = count(array_filter($products, fn($p) => !empty($p['is_new_arrival'])
 $bestCount = count(array_filter($products, fn($p) => !empty($p['is_best_seller'])));
 $vastraCount = count(array_filter($products, fn($p) => ($p['group'] ?? '') === 'vastra'));
 
-$categories = [
-    'Laddugopal Poshak', 'Laddugopal Fancy Vastra', 'Mataji Jama Vastra',
-    'Ganpati & Hanumanji Vastra', 'Lengha Patka Vastra', 'Dhoti Set',
-    'Photo Frame Vastra', 'Radhe Krishna Dress', 'Ram Darbar Vastra Set', 'Khesh',
-    'Mukut', 'Paghdi', 'Mala', 'Kada', 'Kesh / Wig', 'Tilak', 'Netra',
-    'Kundal', 'Nath', 'Diamond Mala',
-    'Asan', 'Gaddi Set', 'Khilona', 'Bansi', 'Kalgi', 'Kandora', 'Chandrika', 'Pooja Items', 'Toran'
-];
+$categories = array_map(fn($c) => (string)$c['name'], $categoriesList);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -150,6 +179,44 @@ $categories = [
       <div class="stat-box"><span>Vastra &amp; Poshak</span><strong><?= $vastraCount ?></strong></div>
       <div class="stat-box stat-box--new"><span>New Arrivals</span><strong><?= $newCount ?></strong></div>
       <div class="stat-box stat-box--best"><span>Best Sellers</span><strong><?= $bestCount ?></strong></div>
+    </section>
+
+    <!-- Add New Category -->
+    <section class="panel">
+      <h2>+ Add New Category / Sub-Category</h2>
+      <form method="post" action="index.php" class="product-form" style="margin-bottom:16px;">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>" />
+        <input type="hidden" name="action" value="add_category" />
+        <div class="form-grid" style="grid-template-columns:1.5fr 1fr auto;align-items:end;">
+          <label>
+            <span>Category / Sub-Category Name *</span>
+            <input type="text" name="cat_name" required placeholder="e.g. Jhula &amp; Singhasan" />
+          </label>
+          <label>
+            <span>Main Group *</span>
+            <select name="cat_group">
+              <option value="vastra">Vastra / Poshak</option>
+              <option value="shringar">Shringar</option>
+              <option value="others">Others</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary">Add Category</button>
+        </div>
+      </form>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <?php foreach ($categoriesList as $catItem): ?>
+          <span class="tag" style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;">
+            <?= e((string)$catItem['name']) ?>
+            <small style="opacity:0.7;">(<?= e((string)$catItem['group']) ?>)</small>
+            <form method="post" action="index.php" style="display:inline;margin:0;" onsubmit="return confirm('Remove this category?');">
+              <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>" />
+              <input type="hidden" name="action" value="delete_category" />
+              <input type="hidden" name="cat_slug" value="<?= e((string)$catItem['slug']) ?>" />
+              <button type="submit" style="border:none;background:none;color:#b52b1c;font-weight:700;cursor:pointer;padding:0 2px;" title="Remove">&times;</button>
+            </form>
+          </span>
+        <?php endforeach; ?>
+      </div>
     </section>
 
     <!-- Add New Product -->

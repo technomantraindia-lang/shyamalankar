@@ -14,6 +14,7 @@ define('ADMIN_PASSWORD_HASH', '$2y$10$7iK8hG2P8X4mK9zW1qR5POw3mV9yL6nB2cD4eF8gH1
 define('ADMIN_DEFAULT_PASS', 'Shyam@2026');
 
 define('PRODUCTS_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'products.json');
+define('CATEGORIES_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'categories.json');
 define('UPLOADS_DIR', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'imagesss' . DIRECTORY_SEPARATOR . 'uploads');
 
 function e(string $value): string
@@ -71,6 +72,47 @@ function save_products(array $products): bool
     }
     $json = json_encode(array_values($products), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
     return file_put_contents(PRODUCTS_JSON_PATH, $json . PHP_EOL, LOCK_EX) !== false;
+}
+
+function default_categories(): array
+{
+    $seed = [
+        ['Laddugopal Poshak', 'vastra'], ['Laddugopal Fancy Vastra', 'vastra'], ['Mataji Jama Vastra', 'vastra'],
+        ['Ganpati & Hanumanji Vastra', 'vastra'], ['Lengha Patka Vastra', 'vastra'], ['Dhoti Set', 'vastra'],
+        ['Photo Frame Vastra', 'vastra'], ['Radhe Krishna Dress', 'vastra'], ['Ram Darbar Vastra Set', 'vastra'], ['Khesh', 'vastra'],
+        ['Mukut', 'shringar'], ['Paghdi', 'shringar'], ['Mala', 'shringar'], ['Kada', 'shringar'],
+        ['Kesh / Wig', 'shringar'], ['Tilak', 'shringar'], ['Netra', 'shringar'], ['Kundal', 'shringar'],
+        ['Nath', 'shringar'], ['Diamond Mala', 'shringar'],
+        ['Asan', 'others'], ['Gaddi Set', 'others'], ['Khilona', 'others'], ['Bansi', 'others'],
+        ['Kalgi', 'others'], ['Kandora', 'others'], ['Chandrika', 'others'], ['Pooja Items', 'others'], ['Toran', 'others']
+    ];
+    return array_map(fn($item) => [
+        'name' => $item[0],
+        'slug' => make_slug($item[0]),
+        'group' => $item[1]
+    ], $seed);
+}
+
+function load_categories(): array
+{
+    if (!file_exists(CATEGORIES_JSON_PATH)) {
+        $defaults = default_categories();
+        save_categories($defaults);
+        return $defaults;
+    }
+    $raw = file_get_contents(CATEGORIES_JSON_PATH);
+    $data = json_decode($raw ?: '[]', true);
+    return is_array($data) && count($data) > 0 ? $data : default_categories();
+}
+
+function save_categories(array $categories): bool
+{
+    $dir = dirname(CATEGORIES_JSON_PATH);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+    $json = json_encode(array_values($categories), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    return file_put_contents(CATEGORIES_JSON_PATH, $json . PHP_EOL, LOCK_EX) !== false;
 }
 
 function make_slug(string $text): string
