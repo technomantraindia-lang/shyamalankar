@@ -266,6 +266,48 @@
   color: #495a66;
 }
 
+.ab-offerings-panel {
+  background: #ffffff;
+  border: 1.5px solid rgba(217, 164, 65, 0.7);
+  border-radius: 20px;
+  padding: 32px 28px;
+  text-align: center;
+  margin-bottom: 36px;
+  box-shadow: 0 12px 28px rgba(0, 48, 73, 0.08);
+}
+
+.ab-offerings-panel h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: #003049;
+}
+
+.ab-offerings-sub {
+  margin: 0 auto 22px;
+  max-width: 740px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #495a66;
+}
+
+.ab-offerings-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ab-offerings-tags span {
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #fffaf2;
+  border: 1px solid rgba(217, 164, 65, 0.65);
+  color: #003049;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .ab-cta-bar {
   display: flex;
   justify-content: center;

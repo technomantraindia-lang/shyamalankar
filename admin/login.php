@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 
 if (is_admin_logged_in()) {
-    header('Location: index.php');
+    header('Location: ' . admin_url('index.php'));
     exit;
 }
 
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);
             $_SESSION['shyam_admin_auth'] = true;
             $_SESSION['shyam_admin_user'] = $loginId;
-            header('Location: index.php');
+            header('Location: ' . admin_url('index.php'));
             exit;
         }
         $error = 'Invalid Login ID or Password.';
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="alert alert--error"><?= e($error) ?></div>
     <?php endif; ?>
 
-    <form method="post" action="login.php" class="login-form">
+    <form method="post" action="<?= e(admin_url('login.php')) ?>" class="login-form">
       <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>" />
       <label>
         <span>Login ID</span>

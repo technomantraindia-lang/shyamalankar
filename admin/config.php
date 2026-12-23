@@ -34,6 +34,12 @@ function verify_csrf(?string $token): bool
     return is_string($token) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
 }
 
+function admin_url(string $file = 'index.php'): string
+{
+    $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/index.php')), '/');
+    return $dir . '/' . ltrim($file, '/');
+}
+
 function is_admin_logged_in(): bool
 {
     return !empty($_SESSION['shyam_admin_auth']) && $_SESSION['shyam_admin_auth'] === true;
@@ -42,7 +48,7 @@ function is_admin_logged_in(): bool
 function require_admin(): void
 {
     if (!is_admin_logged_in()) {
-        header('Location: login.php');
+        header('Location: ' . admin_url('login.php'));
         exit;
     }
 }
