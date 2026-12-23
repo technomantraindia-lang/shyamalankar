@@ -18,7 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $title = trim((string)($_POST['title'] ?? ''));
             $category = trim((string)($_POST['category'] ?? 'Laddu Gopal Vastra'));
             $sub = trim((string)($_POST['sub'] ?? 'Traditional Collection'));
-            $group = ($_POST['group'] ?? 'vastra') === 'shringar' ? 'shringar' : 'vastra';
+            $groupRaw = (string)($_POST['group'] ?? 'vastra');
+            $group = in_array($groupRaw, ['vastra', 'shringar', 'others'], true) ? $groupRaw : 'vastra';
+            $tagMap = ['vastra' => 'Vastra / Poshak', 'shringar' => 'Shringar', 'others' => 'Others'];
             $imagePath = trim((string)($_POST['image_url'] ?? ''));
 
             $uploaded = handle_image_upload($_FILES['image_file'] ?? []);
@@ -37,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'category' => $category,
                     'sub' => $sub,
                     'group' => $group,
-                    'tag' => $group === 'shringar' ? 'Shringar' : 'Vastra',
+                    'tag' => $tagMap[$group],
                     'image' => $imagePath,
                     'is_new_arrival' => isset($_POST['is_new_arrival']),
                     'is_best_seller' => isset($_POST['is_best_seller'])
@@ -55,8 +57,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $p['category'] = trim((string)($_POST['category'] ?? $p['category']));
                     $p['slug'] = make_slug($p['category']);
                     $p['sub'] = trim((string)($_POST['sub'] ?? $p['sub']));
-                    $p['group'] = ($_POST['group'] ?? $p['group']) === 'shringar' ? 'shringar' : 'vastra';
-                    $p['tag'] = $p['group'] === 'shringar' ? 'Shringar' : 'Vastra';
+                    $groupRaw = (string)($_POST['group'] ?? $p['group']);
+                    $p['group'] = in_array($groupRaw, ['vastra', 'shringar', 'others'], true) ? $groupRaw : 'vastra';
+                    $tagMap = ['vastra' => 'Vastra / Poshak', 'shringar' => 'Shringar', 'others' => 'Others'];
+                    $p['tag'] = $tagMap[$p['group']];
                     $p['is_new_arrival'] = isset($_POST['is_new_arrival']);
                     $p['is_best_seller'] = isset($_POST['is_best_seller']);
 
@@ -101,9 +105,12 @@ $bestCount = count(array_filter($products, fn($p) => !empty($p['is_best_seller']
 $vastraCount = count(array_filter($products, fn($p) => ($p['group'] ?? '') === 'vastra'));
 
 $categories = [
-    'Laddu Gopal Fancy', 'Laddu Gopal Vastra', 'Mataji Vastra', 'Hanumanji Vastra',
-    'Ganpati Vastra', 'Khesh', 'Inner Suit', 'Mukut', 'Mala', 'Pagh',
-    'Bansuri', 'Kundal', 'Tilak', 'Chandrika', 'Kada', 'Kamarbandh', 'Nath', 'Payal', 'Kalgi'
+    'Laddugopal Poshak', 'Laddugopal Fancy Vastra', 'Mataji Jama Vastra',
+    'Ganpati & Hanumanji Vastra', 'Lengha Patka Vastra', 'Dhoti Set',
+    'Photo Frame Vastra', 'Radhe Krishna Dress', 'Ram Darbar Vastra Set', 'Khesh',
+    'Mukut', 'Paghdi', 'Mala', 'Kada', 'Kesh / Wig', 'Tilak', 'Netra',
+    'Kundal', 'Nath', 'Diamond Mala',
+    'Asan', 'Gaddi Set', 'Khilona', 'Bansi', 'Kalgi', 'Kandora', 'Chandrika', 'Pooja Items', 'Toran'
 ];
 ?>
 <!DOCTYPE html>
@@ -168,8 +175,9 @@ $categories = [
           <label>
             <span>Group *</span>
             <select name="group">
-              <option value="vastra">Vastra &amp; Poshak</option>
-              <option value="shringar">Shringar &amp; Alankar</option>
+              <option value="vastra">Vastra / Poshak</option>
+              <option value="shringar">Shringar</option>
+              <option value="others">Others</option>
             </select>
           </label>
           <label>
@@ -307,8 +315,9 @@ $categories = [
           <label>
             <span>Group</span>
             <select name="group" id="editGroup">
-              <option value="vastra">Vastra</option>
+              <option value="vastra">Vastra / Poshak</option>
               <option value="shringar">Shringar</option>
+              <option value="others">Others</option>
             </select>
           </label>
         </div>

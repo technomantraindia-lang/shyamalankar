@@ -159,15 +159,17 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Collections Carousel (Vastra + Shringar from catalog-data.js)
-  const COLLECTIONS = (window.SHYAM_CATALOG || []).map((c) => ({
-    slug: c.slug,
-    title: c.title,
-    sub: c.sub,
-    group: c.group,
-    tag: c.tag,
-    img: c.cover
-  }));
+  // Collections Carousel (ONLY the 11 yellow-highlighted featured sub-categories)
+  const COLLECTIONS = (window.SHYAM_CATALOG || [])
+    .filter((c) => c.featuredCollection)
+    .map((c) => ({
+      slug: c.slug,
+      title: c.title,
+      sub: c.sub,
+      group: c.group,
+      tag: c.tag,
+      img: c.cover
+    }));
 
   const ICONS = {
     vastra: `<svg viewBox="0 0 180 170" fill="none">
@@ -447,35 +449,42 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", updateCarouselPosition);
   }
 
-  // 3-Column Testimonials Switcher
+  // 3-Column Testimonials Switcher (Firm / Shop Names)
   const TESTI_LIST = [
     {
-      name: "Rajeshbhai Patel",
-      role: "Shringar Emporium, Ahmedabad",
+      name: "Ambika Pujapa",
+      role: "Wholesale Partner • Ahmedabad, Gujarat",
       photo: "imagesss/clients/image.png",
       quote:
         "“We have been sourcing Laddu Gopal Vastra and festive Mukut sets from Shri Shyam Alankar for over 12 years. Their finishing, fabric richness, and timely Janmashtami dispatches are unmatched.”"
     },
     {
-      name: "Meenakshi Sharma",
-      role: "Brij Bhakti Kendra, Vrindavan",
+      name: "Shreeji Shringar",
+      role: "Poshak & Shringar Store • Vrindavan, UP",
       photo: "imagesss/clients/image copy 3.png",
       quote:
-        "“Every Mataji Poshak and Krishna Mukut feels crafted with true devotion. The zari embroidery and pearl work remain radiant even after repeated festive use.”"
+        "“Every Mataji Jama Vastra and Krishna Mukut feels crafted with true devotion. The zari embroidery and pearl work remain radiant even after repeated festive use.”"
     },
     {
-      name: "Anil Kumar Agrawal",
-      role: "Devotional Bhandar, Jaipur",
+      name: "Chamunda Pujapa",
+      role: "Devotional Bhandar • Jaipur, Rajasthan",
       photo: "imagesss/clients/image copy.png",
       quote:
-        "“From Diamond Mala to traditional Pagh and Bansuri, their variety under one roof makes wholesale ordering effortless. Truly ‘Quality is our goodwill’ in every box.”"
+        "“From Diamond Mala to traditional Paghdi and Bansi, their variety under one roof makes wholesale ordering effortless. Truly ‘Quality is our goodwill’ in every box.”"
     },
     {
-      name: "Devendra Joshi",
-      role: "Shreeji Mandir Trust, Surat",
+      name: "Kanha Store",
+      role: "Festive & Temple Shringar • Surat, Gujarat",
       photo: "imagesss/clients/image copy 2.png",
       quote:
-        "“For our temple’s daily and festival shringar, Shri Shyam Alankar always delivers exact custom sizes with respectful attention to tradition and prompt support.”"
+        "“For daily and festival shringar, Shri Shyam Alankar always delivers exact custom sizes with respectful attention to tradition and prompt support.”"
+    },
+    {
+      name: "Madhav Creation",
+      role: "Retail & Festive Partner • Mumbai, Maharashtra",
+      photo: "imagesss/clients/image.png",
+      quote:
+        "“Their Ganesh Chaturthi and Navratri collections always sell out first in our store. Reliable packaging and consistent wholesale pricing every season.”"
     }
   ];
 
@@ -570,11 +579,53 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
+  function renderBestSellersBento(container, items) {
+    if (!container || !items.length) return;
+    const lead = items[0];
+    const rest = items.slice(1, 5);
+    container.innerHTML = `
+      <article class="bs-hero-card">
+        <div class="bs-hero-card__media">
+          <img src="${lead.image}" alt="${lead.title}" loading="lazy" />
+          <span class="bs-rank-pill">#01 &#9733; Top Best Seller</span>
+        </div>
+        <div class="bs-hero-card__body">
+          <h3>${lead.title}</h3>
+          <p>${lead.category || ""} &bull; ${lead.sub || ""}</p>
+          <div class="showcase-card__footer">
+            <a href="products.html?category=${encodeURIComponent(lead.slug)}" class="showcase-card__link">View Category &rarr;</a>
+            <a href="contact.html" class="showcase-card__link">Wholesale Inquiry &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <div class="bs-sub-grid">
+        ${rest
+          .map(
+            (p, idx) => `
+          <article class="bs-mini-card">
+            <div class="bs-mini-card__media">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" />
+              <span class="bs-mini-rank">#0${idx + 2} &#9733; Best Seller</span>
+            </div>
+            <div class="bs-mini-card__body">
+              <div>
+                <h4>${p.title}</h4>
+                <p>${p.category || ""}</p>
+              </div>
+              <a href="products.html?category=${encodeURIComponent(p.slug)}" class="showcase-card__link">Explore &rarr;</a>
+            </div>
+          </article>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   function hydrateDynamicShowcases(list) {
     const arrivals = list.filter((p) => p.is_new_arrival);
     const bests = list.filter((p) => p.is_best_seller);
     renderShowcaseCards(newArrivalsGrid, arrivals.length ? arrivals : list.slice(0, 6), "dark");
-    renderShowcaseCards(bestSellersGrid, bests.length ? bests : list.slice(0, 6), "light");
+    renderBestSellersBento(bestSellersGrid, bests.length ? bests : list.slice(0, 5));
   }
 
   if (newArrivalsGrid || bestSellersGrid) {

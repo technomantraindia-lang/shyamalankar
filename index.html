@@ -407,7 +407,55 @@
       </div>
     </section>
 
-    <!-- ================= OUR COLLECTIONS SECTION (TEMPLE ARCH SHOWCASE) ================= -->
+    <!-- ================= NEW ARRIVALS SECTION (LUXURY TEAL SHOWCASE) ================= -->
+    <section class="new-arrivals-section" id="new-arrivals" aria-labelledby="newArrivalsHeading">
+      <div class="container">
+        <!-- Centered Curved Video Showcase -->
+        <div class="collections-video-wrap reveal" id="gallery">
+          <div class="collections-video-frame">
+            <video class="collections-video" src="imagesss/gemini_generated_video_3ee5acf6-cleaned.mp4" autoplay muted
+              loop playsinline preload="auto"></video>
+          </div>
+        </div>
+
+        <div class="showcase-head reveal">
+          <div>
+            <span class="showcase-eyebrow">&#10042; JUST CRAFTED IN AHMEDABAD &#10042;</span>
+            <h2 class="showcase-title showcase-title--light" id="newArrivalsHeading">
+              Fresh <span>New Arrivals</span>
+            </h2>
+          </div>
+          <a href="products.html" class="showcase-view-all">
+            <span>View All Products</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="showcase-grid showcase-grid--dark reveal" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= BEST SELLERS SECTION (UNIQUE RANKED BENTO UI) ================= -->
+    <section class="best-sellers-section" id="best-sellers" aria-labelledby="bestSellersHeading">
+      <div class="container">
+        <div class="showcase-head reveal">
+          <div>
+            <span class="showcase-eyebrow showcase-eyebrow--dark">&#9733; MOST LOVED BY 1,500+ CLIENTS &#9733;</span>
+            <h2 class="showcase-title showcase-title--dark" id="bestSellersHeading">
+              Our <span>Best Sellers</span>
+            </h2>
+          </div>
+          <a href="products.html" class="showcase-view-all showcase-view-all--dark">
+            <span>Explore Full Catalogue</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="bestseller-bento reveal" id="bestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= OUR COLLECTIONS SECTION (FEATURED YELLOW SUB-CATEGORIES) ================= -->
     <section class="collections-section" id="collections" aria-labelledby="collectionsHeading">
       <!-- Top Corner Temple Bells & Mandalas -->
       <div class="col-bells col-bells--left" aria-hidden="true">
@@ -437,14 +485,6 @@
       </div>
 
       <div class="container collections-container">
-        <!-- Centered Curved Video Showcase -->
-        <div class="collections-video-wrap reveal" id="gallery">
-          <div class="collections-video-frame">
-            <video class="collections-video" src="imagesss/gemini_generated_video_3ee5acf6-cleaned.mp4" autoplay muted
-              loop playsinline preload="auto"></video>
-          </div>
-        </div>
-
         <div class="collections-header reveal">
           <div class="collections-eyebrow-row">
             <span class="collections-ornament" aria-hidden="true">&#10232;</span>
@@ -468,31 +508,19 @@
             <span class="lotus-line"></span>
           </div>
 
-          <!-- Category Filter Tabs -->
+          <!-- Category Filter Tabs (11 Featured Yellow Sub-Categories) -->
           <div class="collections-filters" role="tablist" aria-label="Collection Categories">
             <button type="button" class="filter-pill is-active" data-filter="all">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                <rect x="14" y="14" width="7" height="7" rx="1.5" />
-              </svg>
-              <span>All Collections</span>
+              <span>All Collections (11)</span>
             </button>
             <button type="button" class="filter-pill" data-filter="vastra">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path
-                  d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
-              </svg>
-              <span>Vastra &amp; Poshak (7)</span>
+              <span>Vastra / Poshak (6)</span>
             </button>
             <button type="button" class="filter-pill" data-filter="shringar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" />
-                <path
-                  d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M19.07 4.93l-2.12 2.12m-9.9 9.9-2.12 2.12" />
-              </svg>
-              <span>Shringar &amp; Alankar (13)</span>
+              <span>Shringar (4)</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="others">
+              <span>Others (1)</span>
             </button>
           </div>
         </div>
@@ -507,9 +535,7 @@
           </button>
 
           <div class="carousel-viewport" id="collectionsViewport">
-            <div class="carousel-track" id="collectionsTrack">
-              <!-- Temple-arch cards injected & animated by script.js -->
-            </div>
+            <div class="carousel-track" id="collectionsTrack"></div>
           </div>
 
           <button type="button" class="carousel-nav carousel-nav--next" id="colNext" aria-label="Next collections">
@@ -534,46 +560,6 @@
           <path d="M0,18 C360,72 1080,72 1440,18 L1440,72 L0,72 Z" fill="#D9A441" opacity="0.7" />
           <path d="M0,26 C360,78 1080,78 1440,26 L1440,72 L0,72 Z" fill="#003049" />
         </svg>
-      </div>
-    </section>
-
-    <!-- ================= NEW ARRIVALS SECTION (LUXURY TEAL SHOWCASE) ================= -->
-    <section class="new-arrivals-section" id="new-arrivals" aria-labelledby="newArrivalsHeading">
-      <div class="container">
-        <div class="showcase-head reveal">
-          <div>
-            <span class="showcase-eyebrow">&#10042; JUST CRAFTED IN AHMEDABAD &#10042;</span>
-            <h2 class="showcase-title showcase-title--light" id="newArrivalsHeading">
-              Fresh <span>New Arrivals</span>
-            </h2>
-          </div>
-          <a href="products.html" class="showcase-view-all">
-            <span>View All Products</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-
-        <div class="showcase-grid showcase-grid--dark reveal" id="newArrivalsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ================= BEST SELLERS SECTION (WARM IVORY & GOLD) ================= -->
-    <section class="best-sellers-section" id="best-sellers" aria-labelledby="bestSellersHeading">
-      <div class="container">
-        <div class="showcase-head reveal">
-          <div>
-            <span class="showcase-eyebrow showcase-eyebrow--dark">&#9733; MOST LOVED BY 1,500+ CLIENTS &#9733;</span>
-            <h2 class="showcase-title showcase-title--dark" id="bestSellersHeading">
-              Our <span>Best Sellers</span>
-            </h2>
-          </div>
-          <a href="products.html" class="showcase-view-all showcase-view-all--dark">
-            <span>Explore Full Catalogue</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-
-        <div class="showcase-grid showcase-grid--light reveal" id="bestSellersGrid"></div>
       </div>
     </section>
 
@@ -635,11 +621,11 @@
 
             <div class="testi-right-footer">
               <div class="testi-author-box">
-                <img id="testiAvatarImg" src="imagesss/clients/image.png" alt="Rajeshbhai Patel"
+                <img id="testiAvatarImg" src="imagesss/clients/image.png" alt="Ambika Pujapa"
                   class="testi-author-circle-img" />
                 <div>
-                  <strong id="testiName">Rajeshbhai Patel</strong>
-                  <span id="testiRole">Shringar Emporium, Ahmedabad</span>
+                  <strong id="testiName">Ambika Pujapa</strong>
+                  <span id="testiRole">Wholesale Partner &bull; Ahmedabad, Gujarat</span>
                 </div>
               </div>
 
@@ -892,7 +878,10 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p class="footer__copy">&copy; 2026 Shri Shyam Alankar Pvt Ltd. All rights reserved.</p>
-        <p class="footer__copy">Crafted with devotion &bull; Ahmedabad, India</p>
+        <p class="footer__copy">
+          Crafted with devotion &bull; Ahmedabad, India &nbsp;|&nbsp;
+          <a href="admin/login.php" style="color:#d9a441;font-weight:600;">Admin Panel</a>
+        </p>
       </div>
     </div>
   </footer>
