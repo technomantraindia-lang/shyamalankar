@@ -536,6 +536,70 @@ document.addEventListener("DOMContentLoaded", () => {
     resetAuto();
   }
 
+  // Load Dynamic Products for New Arrivals & Best Sellers (from data/products.json)
+  const newArrivalsGrid = document.getElementById("newArrivalsGrid");
+  const bestSellersGrid = document.getElementById("bestSellersGrid");
+
+  function renderShowcaseCards(container, items, variant) {
+    if (!container) return;
+    const isDark = variant === "dark";
+    container.innerHTML = items
+      .slice(0, 6)
+      .map(
+        (p) => `
+      <article class="showcase-card ${isDark ? "showcase-card--dark" : "showcase-card--light"}">
+        <div class="showcase-card__media">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          <span class="showcase-badge ${isDark ? "showcase-badge--new" : "showcase-badge--best"}">
+            ${isDark ? "New Arrival" : "&#9733; Best Seller"}
+          </span>
+          <span class="showcase-cat-pill">${p.tag || p.group}</span>
+        </div>
+        <div class="showcase-card__body">
+          <div>
+            <h3 class="showcase-card__title">${p.title}</h3>
+            <p class="showcase-card__sub">${p.category || ""} &bull; ${p.sub || ""}</p>
+          </div>
+          <div class="showcase-card__footer">
+            <a href="products.html?category=${encodeURIComponent(p.slug)}" class="showcase-card__link">View Category &rarr;</a>
+            <a href="contact.html" class="showcase-card__link">Inquire &rarr;</a>
+          </div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  function hydrateDynamicShowcases(list) {
+    const arrivals = list.filter((p) => p.is_new_arrival);
+    const bests = list.filter((p) => p.is_best_seller);
+    renderShowcaseCards(newArrivalsGrid, arrivals.length ? arrivals : list.slice(0, 6), "dark");
+    renderShowcaseCards(bestSellersGrid, bests.length ? bests : list.slice(0, 6), "light");
+  }
+
+  if (newArrivalsGrid || bestSellersGrid) {
+    const fallbackList = (window.SHYAM_CATALOG || []).map((c, idx) => ({
+      slug: c.slug,
+      title: c.title,
+      category: c.title,
+      sub: c.sub,
+      group: c.group,
+      tag: c.tag,
+      image: c.cover,
+      is_new_arrival: idx < 6,
+      is_best_seller: idx >= 2 && idx < 8
+    }));
+
+    if (window.location.protocol.startsWith("http")) {
+      fetch(`data/products.json?v=${Date.now()}`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((json) => hydrateDynamicShowcases(Array.isArray(json) && json.length ? json : fallbackList))
+        .catch(() => hydrateDynamicShowcases(fallbackList));
+    } else {
+      hydrateDynamicShowcases(fallbackList);
+    }
+  }
+
   // Contact Inquiry Form Feedback
   const contactForm = document.getElementById("contactForm");
   const contactFeedback = document.getElementById("contactFeedback");
