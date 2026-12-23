@@ -1,5 +1,17 @@
 [
     {
+        "id": "p-9afa09",
+        "slug": "testing",
+        "title": "testing",
+        "category": "testing",
+        "sub": "testing this product",
+        "group": "shringar",
+        "tag": "Shringar",
+        "image": "imagesss/uploads/prod_20261223_063922_e7a1d63d.png",
+        "is_new_arrival": true,
+        "is_best_seller": true
+    },
+    {
         "id": "p-101",
         "slug": "laddu-gopal-fancy",
         "title": "Royal Zari Laddu Gopal Fancy Poshak",
@@ -8,7 +20,7 @@
         "group": "vastra",
         "tag": "Vastra",
         "image": "imagesss/VASTRA/LADDU%20GOPAL%20FANCY%20VASTRA/IMG_6653.JPG",
-        "is_new_arrival": true,
+        "is_new_arrival": false,
         "is_best_seller": true
     },
     {

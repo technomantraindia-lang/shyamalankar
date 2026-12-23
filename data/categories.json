@@ -1,0 +1,152 @@
+[
+    {
+        "name": "Laddugopal Poshak",
+        "slug": "laddugopal-poshak",
+        "group": "vastra"
+    },
+    {
+        "name": "Laddugopal Fancy Vastra",
+        "slug": "laddugopal-fancy-vastra",
+        "group": "vastra"
+    },
+    {
+        "name": "Mataji Jama Vastra",
+        "slug": "mataji-jama-vastra",
+        "group": "vastra"
+    },
+    {
+        "name": "Ganpati & Hanumanji Vastra",
+        "slug": "ganpati-hanumanji-vastra",
+        "group": "vastra"
+    },
+    {
+        "name": "Lengha Patka Vastra",
+        "slug": "lengha-patka-vastra",
+        "group": "vastra"
+    },
+    {
+        "name": "Dhoti Set",
+        "slug": "dhoti-set",
+        "group": "vastra"
+    },
+    {
+        "name": "Photo Frame Vastra",
+        "slug": "photo-frame-vastra",
+        "group": "vastra"
+    },
+    {
+        "name": "Radhe Krishna Dress",
+        "slug": "radhe-krishna-dress",
+        "group": "vastra"
+    },
+    {
+        "name": "Ram Darbar Vastra Set",
+        "slug": "ram-darbar-vastra-set",
+        "group": "vastra"
+    },
+    {
+        "name": "Khesh",
+        "slug": "khesh",
+        "group": "vastra"
+    },
+    {
+        "name": "Mukut",
+        "slug": "mukut",
+        "group": "shringar"
+    },
+    {
+        "name": "Paghdi",
+        "slug": "paghdi",
+        "group": "shringar"
+    },
+    {
+        "name": "Mala",
+        "slug": "mala",
+        "group": "shringar"
+    },
+    {
+        "name": "Kada",
+        "slug": "kada",
+        "group": "shringar"
+    },
+    {
+        "name": "Kesh / Wig",
+        "slug": "kesh-wig",
+        "group": "shringar"
+    },
+    {
+        "name": "Tilak",
+        "slug": "tilak",
+        "group": "shringar"
+    },
+    {
+        "name": "Netra",
+        "slug": "netra",
+        "group": "shringar"
+    },
+    {
+        "name": "Kundal",
+        "slug": "kundal",
+        "group": "shringar"
+    },
+    {
+        "name": "Nath",
+        "slug": "nath",
+        "group": "shringar"
+    },
+    {
+        "name": "Diamond Mala",
+        "slug": "diamond-mala",
+        "group": "shringar"
+    },
+    {
+        "name": "Asan",
+        "slug": "asan",
+        "group": "others"
+    },
+    {
+        "name": "Gaddi Set",
+        "slug": "gaddi-set",
+        "group": "others"
+    },
+    {
+        "name": "Khilona",
+        "slug": "khilona",
+        "group": "others"
+    },
+    {
+        "name": "Bansi",
+        "slug": "bansi",
+        "group": "others"
+    },
+    {
+        "name": "Kalgi",
+        "slug": "kalgi",
+        "group": "others"
+    },
+    {
+        "name": "Kandora",
+        "slug": "kandora",
+        "group": "others"
+    },
+    {
+        "name": "Chandrika",
+        "slug": "chandrika",
+        "group": "others"
+    },
+    {
+        "name": "Pooja Items",
+        "slug": "pooja-items",
+        "group": "others"
+    },
+    {
+        "name": "Toran",
+        "slug": "toran",
+        "group": "others"
+    },
+    {
+        "name": "testing",
+        "slug": "testing",
+        "group": "shringar"
+    }
+]

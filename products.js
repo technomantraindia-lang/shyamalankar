@@ -9,7 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const catalog = window.SHYAM_CATALOG || [];
+  let catalog = (window.SHYAM_CATALOG || []).map((c) => ({
+    ...c,
+    images: [...(c.images || [])]
+  }));
+
   const groupBtns = document.querySelectorAll(".prod-group-btn");
   const catPillsWrap = document.getElementById("prodCatPills");
   const searchInput = document.getElementById("prodSearch");
@@ -31,9 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let visibleItems = [];
   let lbIndex = 0;
 
-  if (activeCat !== "all") {
-    const matched = catalog.find((c) => c.slug === activeCat);
-    if (matched) activeGroup = matched.group;
+  // Store individual admin-added / backend products with their custom titles & badges
+  let backendProducts = [];
+
+  function syncActiveGroupFromCat() {
+    if (activeCat !== "all") {
+      const matched = catalog.find((c) => c.slug === activeCat);
+      if (matched) activeGroup = matched.group;
+    }
   }
 
   function syncGroupButtons() {
@@ -42,13 +51,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function getCategoryDesignCount(cat) {
+    const imgs = new Set(cat.images || []);
+    backendProducts.forEach((p) => {
+      if (p.slug === cat.slug && p.image) imgs.add(p.image);
+    });
+    return imgs.size;
+  }
+
   function renderCategoryPills() {
     const cats = activeGroup === "all" ? catalog : catalog.filter((c) => c.group === activeGroup);
     catPillsWrap.innerHTML = [
       `<button type="button" class="cat-pill ${activeCat === "all" ? "is-active" : ""}" data-cat="all">All (${cats.length})</button>`,
       ...cats.map(
         (c) =>
-          `<button type="button" class="cat-pill ${activeCat === c.slug ? "is-active" : ""}" data-cat="${c.slug}">${c.title} (${c.images.length})</button>`
+          `<button type="button" class="cat-pill ${activeCat === c.slug ? "is-active" : ""}" data-cat="${c.slug}">${c.title} (${getCategoryDesignCount(c)})</button>`
       )
     ].join("");
 
@@ -64,13 +81,32 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderProducts() {
     const q = searchQuery.trim().toLowerCase();
     const list = [];
+    const seenKeys = new Set();
 
+    // 1. Render backend products from data/products.json first (including newly added ones)
+    backendProducts.forEach((p) => {
+      if (activeGroup !== "all" && p.group !== activeGroup) return;
+      if (activeCat !== "all" && p.slug !== activeCat) return;
+      if (q && !`${p.title} ${p.category} ${p.sub} ${p.tag}`.toLowerCase().includes(q)) return;
+
+      const key = `${p.slug}|${p.image}`;
+      seenKeys.add(key);
+      list.push({
+        src: p.image,
+        title: p.title,
+        sub: `${p.category || p.title}${p.sub ? " • " + p.sub : ""}`,
+        tag: p.is_new_arrival ? "New Arrival" : p.is_best_seller ? "Best Seller" : p.tag || "Vastra"
+      });
+    });
+
+    // 2. Render remaining static catalog gallery images
     catalog.forEach((cat) => {
       if (activeGroup !== "all" && cat.group !== activeGroup) return;
       if (activeCat !== "all" && cat.slug !== activeCat) return;
       if (q && !`${cat.title} ${cat.sub} ${cat.tag}`.toLowerCase().includes(q)) return;
 
       cat.images.forEach((imgSrc, i) => {
+        if (seenKeys.has(`${cat.slug}|${imgSrc}`)) return;
         list.push({
           src: imgSrc,
           title: cat.title,
@@ -101,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <h3 class="prod-card__title">${item.title}</h3>
             <p class="prod-card__sub">${item.sub}</p>
           </div>
-          <a href="index.html#contact" class="prod-card__btn">Wholesale Inquiry &rarr;</a>
+          <a href="contact.html" class="prod-card__btn">Wholesale Inquiry &rarr;</a>
         </div>
       </article>`
       )
@@ -158,7 +194,58 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProducts();
   });
 
+  function mergeBackendData(productsJson, categoriesJson) {
+    if (Array.isArray(categoriesJson)) {
+      categoriesJson.forEach((c) => {
+        if (!c?.slug || !c?.name) return;
+        if (!catalog.some((existing) => existing.slug === c.slug)) {
+          const tagMap = { vastra: "Vastra / Poshak", shringar: "Shringar", others: "Others" };
+          catalog.push({
+            slug: c.slug,
+            title: c.name,
+            sub: "New Collection",
+            group: c.group || "vastra",
+            tag: tagMap[c.group] || "Vastra / Poshak",
+            images: []
+          });
+        }
+      });
+    }
+
+    if (Array.isArray(productsJson)) {
+      backendProducts = productsJson;
+      productsJson.forEach((p) => {
+        if (!p?.slug || !p?.image) return;
+        if (!catalog.some((c) => c.slug === p.slug)) {
+          catalog.push({
+            slug: p.slug,
+            title: p.category || p.title,
+            sub: p.sub || "Collection",
+            group: p.group || "vastra",
+            tag: p.tag || "Vastra / Poshak",
+            images: []
+          });
+        }
+      });
+    }
+  }
+
+  syncActiveGroupFromCat();
   syncGroupButtons();
   renderCategoryPills();
   renderProducts();
+
+  if (window.location.protocol.startsWith("http")) {
+    const bust = Date.now();
+    Promise.all([
+      fetch(`data/products.json?v=${bust}`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch(`data/categories.json?v=${bust}`).then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    ]).then(([prods, cats]) => {
+      mergeBackendData(prods, cats);
+      syncActiveGroupFromCat();
+      syncGroupButtons();
+      renderCategoryPills();
+      renderProducts();
+    });
+  }
 });
