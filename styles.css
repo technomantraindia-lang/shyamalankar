@@ -1588,15 +1588,20 @@ a.top-bar__item:hover {
 
 .bs-hero-card__media {
   position: relative;
-  height: 310px;
+  height: 320px;
+  padding: 16px;
   overflow: hidden;
-  background: #001c27;
+  background: #fffaf2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .bs-hero-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 12px;
   transition: transform 0.5s ease;
 }
 
@@ -1660,15 +1665,20 @@ a.top-bar__item:hover {
 
 .bs-mini-card__media {
   position: relative;
-  height: 155px;
-  background: #00232f;
+  height: 165px;
+  padding: 10px;
+  background: #fffaf2;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .bs-mini-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 10px;
   transition: transform 0.45s ease;
 }
 
