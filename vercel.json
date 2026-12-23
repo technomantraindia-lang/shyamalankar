@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "admin/*.php": {
+      "runtime": "vercel-php@0.7.1"
+    }
+  },
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/index.php" },
+    { "source": "/admin/", "destination": "/admin/index.php" }
+  ]
+}
