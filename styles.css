@@ -1304,6 +1304,12 @@ a.top-bar__item:hover {
   display: block;
 }
 
+/* ================= LIGHT VIDEO SHOWCASE SECTION ================= */
+.video-showcase-section {
+  background: linear-gradient(180deg, #fffaf2 0%, #fdecda 100%);
+  padding: 52px 0;
+}
+
 /* ================= NEW ARRIVALS & BEST SELLERS SHOWCASES ================= */
 .new-arrivals-section {
   background:
