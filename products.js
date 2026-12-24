@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <h3 class="prod-card__title">${item.title}</h3>
             <p class="prod-card__sub">${item.sub}</p>
           </div>
-          <a href="contact.html" class="prod-card__btn">Wholesale Inquiry &rarr;</a>
+          <a href="https://wa.me/917990103698?text=${encodeURIComponent('Namaste Shri Shyam Alankar, I would like to inquire about ' + item.title + ' (' + item.sub + ').')}" target="_blank" rel="noopener noreferrer" class="prod-card__btn">WhatsApp Inquiry &rarr;</a>
         </div>
       </article>`
       )

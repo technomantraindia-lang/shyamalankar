@@ -404,3 +404,51 @@ select:focus {
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .form-grid { grid-template-columns: 1fr; }
 }
+
+/* Multi-page Admin Navigation Bar */
+.admin-nav {
+  background: #00232f;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.35);
+  padding: 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  color: rgba(255, 245, 230, 0.78);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.admin-nav__link:hover {
+  color: #fff5e6;
+  background: rgba(217, 164, 65, 0.08);
+}
+
+.admin-nav__link.is-active {
+  color: #d9a441;
+  border-bottom-color: #d9a441;
+  background: rgba(217, 164, 65, 0.12);
+}
+
+.banner-size-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff5e6;
+  border: 1px solid rgba(217, 164, 65, 0.55);
+  color: #003049;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}

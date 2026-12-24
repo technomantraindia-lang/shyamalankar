@@ -1,0 +1,20 @@
+[
+  {
+    "id": "b-1",
+    "eyebrow": "SHRI SHYAM ALANKAR PVT LTD.",
+    "title": "Timeless Alankar Collections",
+    "subtitle": "Traditional Poshak, Vastra & Shringar — Since 1979",
+    "btn_text": "Explore Collections",
+    "btn_link": "#collections",
+    "image": "imagesss/banner .png"
+  },
+  {
+    "id": "b-2",
+    "eyebrow": "FESTIVE & TEMPLE SHRINGAR",
+    "title": "Divine Poshak & Mukut",
+    "subtitle": "Handcrafted Mukut, Mala, Kundal & Poshak Sets — Trusted by 1,500+ Clients",
+    "btn_text": "View Shringar Range",
+    "btn_link": "products.html",
+    "image": "imagesss/collections/image.png"
+  }
+]

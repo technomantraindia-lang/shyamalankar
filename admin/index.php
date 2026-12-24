@@ -154,19 +154,7 @@ $categories = array_map(fn($c) => (string)$c['name'], $categoriesList);
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-  <header class="admin-topbar">
-    <div class="admin-brand">
-      <img src="../imagesss/logo.png" alt="Logo" />
-      <div>
-        <strong>SHRI SHYAM ALANKAR PVT LTD.</strong>
-        <span>Product &amp; Showcase Admin Panel</span>
-      </div>
-    </div>
-    <div class="admin-top-actions">
-      <a href="../index.html" target="_blank" class="btn-outline">View Website &nearr;</a>
-      <a href="logout.php" class="btn-logout">Logout</a>
-    </div>
-  </header>
+  <?php render_admin_header('products'); ?>
 
   <main class="admin-wrap">
     <?php if ($flash !== ''): ?>

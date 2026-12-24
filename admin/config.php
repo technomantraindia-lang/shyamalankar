@@ -15,6 +15,9 @@ define('ADMIN_DEFAULT_PASS', 'Shyam@2026');
 
 define('PRODUCTS_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'products.json');
 define('CATEGORIES_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'categories.json');
+define('BANNERS_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'banners.json');
+define('TESTIMONIALS_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'testimonials.json');
+define('INQUIRIES_JSON_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'inquiries.json');
 define('UPLOADS_DIR', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'imagesss' . DIRECTORY_SEPARATOR . 'uploads');
 
 function e(string $value): string
@@ -153,4 +156,45 @@ function handle_image_upload(array $file): ?string
         return 'imagesss/uploads/' . $filename;
     }
     return null;
+}
+
+function load_json_file(string $path): array
+{
+    if (!file_exists($path)) {
+        return [];
+    }
+    $raw = file_get_contents($path);
+    $data = json_decode($raw ?: '[]', true);
+    return is_array($data) ? $data : [];
+}
+
+function save_json_file(string $path, array $rows): bool
+{
+    $dir = dirname($path);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+    $json = json_encode(array_values($rows), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    return file_put_contents($path, $json . PHP_EOL, LOCK_EX) !== false;
+}
+
+function render_admin_header(string $activeKey): void
+{
+    $nav = [
+        'products' => ['index.php', 'Products'],
+        'categories' => ['categories.php', 'Categories'],
+        'banners' => ['banners.php', 'Home Banners'],
+        'testimonials' => ['testimonials.php', 'Testimonials'],
+        'inquiries' => ['inquiries.php', 'Contact Inquiries'],
+    ];
+    echo '<header class="admin-topbar">';
+    echo '<div class="admin-brand"><img src="../imagesss/logo.png" alt="Logo" /><div><strong>SHRI SHYAM ALANKAR PVT LTD.</strong><span>Website &amp; Catalogue Admin Panel</span></div></div>';
+    echo '<div class="admin-top-actions"><a href="../index.html" target="_blank" class="btn-outline">View Website &nearr;</a><a href="logout.php" class="btn-logout">Logout</a></div>';
+    echo '</header>';
+    echo '<nav class="admin-nav" aria-label="Admin sections">';
+    foreach ($nav as $key => [$href, $label]) {
+        $cls = $key === $activeKey ? 'admin-nav__link is-active' : 'admin-nav__link';
+        echo '<a href="' . e($href) . '" class="' . $cls . '">' . e($label) . '</a>';
+    }
+    echo '</nav>';
 }

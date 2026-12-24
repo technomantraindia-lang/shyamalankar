@@ -1,12 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Hero Banner Carousel
-  const heroSlides = document.querySelectorAll(".hero-slide");
-  const heroDots = document.querySelectorAll("#heroDots button");
+  // Hero Banner Carousel (Dynamic from data/banners.json with static fallback)
+  const heroCarousel = document.getElementById("heroCarousel");
   const heroPrev = document.getElementById("heroPrev");
   const heroNext = document.getElementById("heroNext");
-  const heroCarousel = document.getElementById("heroCarousel");
+  const heroDotsWrap = document.getElementById("heroDots");
 
-  if (heroSlides.length > 1) {
+  function initHeroCarousel() {
+    const heroSlides = document.querySelectorAll(".hero-slide");
+    const heroDots = document.querySelectorAll("#heroDots button");
+    if (heroSlides.length <= 1) return;
+
     let hIdx = 0;
     let hTimer = null;
 
@@ -45,6 +48,51 @@ document.addEventListener("DOMContentLoaded", () => {
     heroCarousel?.addEventListener("mouseenter", () => clearInterval(hTimer));
     heroCarousel?.addEventListener("mouseleave", resetHeroTimer);
     resetHeroTimer();
+  }
+
+  if (heroCarousel) {
+    if (window.location.protocol.startsWith("http")) {
+      fetch(`data/banners.json?v=${Date.now()}`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((slides) => {
+          if (!Array.isArray(slides) || !slides.length) return;
+          heroCarousel.querySelectorAll(".hero-slide").forEach((el) => el.remove());
+          slides.forEach((b, i) => {
+            const art = document.createElement("article");
+            art.className = "hero-slide" + (i === 0 ? " is-active" : "");
+            art.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+            const safeImg = (b.image || "").replace(/"/g, "&quot;");
+            const safeTitle = (b.title || "").replace(/</g, "&lt;");
+            const safeEyebrow = (b.eyebrow || "").replace(/</g, "&lt;");
+            const safeSub = (b.subtitle || "").replace(/</g, "&lt;");
+            const safeBtn = (b.btn_text || "Explore Collections").replace(/</g, "&lt;");
+            const safeLink = (b.btn_link || "#collections").replace(/"/g, "&quot;");
+            art.innerHTML = `
+              <img src="${safeImg}" alt="${safeTitle}" class="hero-slide__img" />
+              <div class="hero-slide__scrim"></div>
+              <div class="container hero-slide__content">
+                <div class="hero-copy hero-copy--dark">
+                  <span class="hero-eyebrow">${safeEyebrow}</span>
+                  <h1 class="hero-title">${safeTitle}</h1>
+                  <p class="hero-subtitle">${safeSub}</p>
+                  <div class="hero-actions">
+                    <a href="${safeLink}" class="btn btn--gold">${safeBtn} &rarr;</a>
+                  </div>
+                </div>
+              </div>`;
+            heroCarousel.insertBefore(art, heroPrev || null);
+          });
+          if (heroDotsWrap) {
+            heroDotsWrap.innerHTML = slides
+              .map((_, i) => `<button type="button" class="${i === 0 ? "is-active" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`)
+              .join("");
+          }
+          initHeroCarousel();
+        })
+        .catch(() => initHeroCarousel());
+    } else {
+      initHeroCarousel();
+    }
   }
 
   const mobileToggle = document.getElementById("mobileMenuToggle");
@@ -449,40 +497,35 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", updateCarouselPosition);
   }
 
-  // 3-Column Testimonials Switcher (Firm / Shop Names)
-  const TESTI_LIST = [
+  // Testimonials Switcher (Firm / Shop Names, No Client Images — Dynamic from data/testimonials.json)
+  let TESTI_LIST = [
     {
       name: "Ambika Pujapa",
       role: "Wholesale Partner • Ahmedabad, Gujarat",
-      photo: "imagesss/clients/image.png",
       quote:
         "“We have been sourcing Laddu Gopal Vastra and festive Mukut sets from Shri Shyam Alankar for over 12 years. Their finishing, fabric richness, and timely Janmashtami dispatches are unmatched.”"
     },
     {
       name: "Shreeji Shringar",
       role: "Poshak & Shringar Store • Vrindavan, UP",
-      photo: "imagesss/clients/image copy 3.png",
       quote:
         "“Every Mataji Jama Vastra and Krishna Mukut feels crafted with true devotion. The zari embroidery and pearl work remain radiant even after repeated festive use.”"
     },
     {
       name: "Chamunda Pujapa",
       role: "Devotional Bhandar • Jaipur, Rajasthan",
-      photo: "imagesss/clients/image copy.png",
       quote:
         "“From Diamond Mala to traditional Paghdi and Bansi, their variety under one roof makes wholesale ordering effortless. Truly ‘Quality is our goodwill’ in every box.”"
     },
     {
       name: "Kanha Store",
       role: "Festive & Temple Shringar • Surat, Gujarat",
-      photo: "imagesss/clients/image copy 2.png",
       quote:
         "“For daily and festival shringar, Shri Shyam Alankar always delivers exact custom sizes with respectful attention to tradition and prompt support.”"
     },
     {
       name: "Madhav Creation",
       role: "Retail & Festive Partner • Mumbai, Maharashtra",
-      photo: "imagesss/clients/image.png",
       quote:
         "“Their Ganesh Chaturthi and Navratri collections always sell out first in our store. Reliable packaging and consistent wholesale pricing every season.”"
     }
@@ -490,40 +533,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const testiPrev = document.getElementById("testiPrev");
   const testiNext = document.getElementById("testiNext");
-  const testiPhoto = document.getElementById("testiPhoto");
   const testiRight = document.getElementById("testiRight");
   const testiQuoteText = document.getElementById("testiQuoteText");
-  const testiAvatarImg = document.getElementById("testiAvatarImg");
+  const testiMonogram = document.getElementById("testiMonogram");
   const testiName = document.getElementById("testiName");
   const testiRole = document.getElementById("testiRole");
   const testiProgressBar = document.getElementById("testiProgressBar");
 
-  if (testiRight && testiPhoto) {
+  if (testiRight) {
     let tIdx = 0;
     let tTimer = null;
 
     const showTesti = (idx) => {
+      if (!TESTI_LIST.length) return;
       tIdx = (idx + TESTI_LIST.length) % TESTI_LIST.length;
       const item = TESTI_LIST[tIdx];
 
       testiRight.style.opacity = "0.25";
-      testiPhoto.style.opacity = "0.4";
 
       setTimeout(() => {
         if (testiQuoteText) testiQuoteText.textContent = item.quote;
-        if (testiAvatarImg) {
-          testiAvatarImg.src = item.photo;
-          testiAvatarImg.alt = item.name;
-        }
+        if (testiMonogram) testiMonogram.textContent = (item.name || "S").trim().charAt(0).toUpperCase();
         if (testiName) testiName.textContent = item.name;
         if (testiRole) testiRole.textContent = item.role;
-        testiPhoto.src = item.photo;
-        testiPhoto.alt = `${item.name} — ${item.role}`;
         if (testiProgressBar) {
           testiProgressBar.style.width = `${((tIdx + 1) / TESTI_LIST.length) * 100}%`;
         }
         testiRight.style.opacity = "1";
-        testiPhoto.style.opacity = "1";
       }, 180);
     };
 
@@ -541,6 +577,18 @@ document.addEventListener("DOMContentLoaded", () => {
       showTesti(tIdx + 1);
       resetAuto();
     });
+
+    if (window.location.protocol.startsWith("http")) {
+      fetch(`data/testimonials.json?v=${Date.now()}`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((rows) => {
+          if (Array.isArray(rows) && rows.length) {
+            TESTI_LIST = rows;
+            showTesti(0);
+          }
+        })
+        .catch(() => {});
+    }
 
     resetAuto();
   }
@@ -571,7 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="showcase-card__footer">
             <a href="products.html?category=${encodeURIComponent(p.slug)}" class="showcase-card__link">View Category &rarr;</a>
-            <a href="contact.html" class="showcase-card__link">Inquire &rarr;</a>
+            <a href="https://wa.me/917990103698?text=${encodeURIComponent('Namaste Shri Shyam Alankar, I would like to inquire about ' + p.title + '.')}" target="_blank" rel="noopener noreferrer" class="showcase-card__link">WhatsApp Inquire &rarr;</a>
           </div>
         </div>
       </article>`
@@ -594,7 +642,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${lead.category || ""} &bull; ${lead.sub || ""}</p>
           <div class="showcase-card__footer">
             <a href="products.html?category=${encodeURIComponent(lead.slug)}" class="showcase-card__link">View Category &rarr;</a>
-            <a href="contact.html" class="showcase-card__link">Wholesale Inquiry &rarr;</a>
+            <a href="https://wa.me/917990103698?text=${encodeURIComponent('Namaste Shri Shyam Alankar, I would like a wholesale inquiry for ' + lead.title + '.')}" target="_blank" rel="noopener noreferrer" class="showcase-card__link">WhatsApp Inquiry &rarr;</a>
           </div>
         </div>
       </article>
@@ -651,15 +699,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Contact Inquiry Form Feedback
+  // Contact Inquiry Form -> Save to Admin Panel & Open WhatsApp (7990103698)
   const contactForm = document.getElementById("contactForm");
   const contactFeedback = document.getElementById("contactFeedback");
 
-  contactForm?.addEventListener("submit", (e) => {
+  contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const fd = new FormData(contactForm);
+    const payload = {
+      name: String(fd.get("name") || "").trim(),
+      phone: String(fd.get("phone") || "").trim(),
+      category: String(fd.get("category") || "General Inquiry").trim(),
+      message: String(fd.get("message") || "").trim()
+    };
+
+    try {
+      let res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        res = await fetch("api/inquiries.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      }
+    } catch (_) {
+      // Proceed to WhatsApp even when opened via file://
+    }
+
+    const waText = [
+      "Namaste Shri Shyam Alankar Pvt Ltd.,",
+      `Name: ${payload.name}`,
+      `Phone: ${payload.phone}`,
+      `Category: ${payload.category}`,
+      `Requirement: ${payload.message}`
+    ].join("\n");
+
+    window.open(`https://wa.me/917990103698?text=${encodeURIComponent(waText)}`, "_blank", "noopener");
+
     if (contactFeedback) {
       contactFeedback.textContent =
-        "Thank you! Your inquiry has been received. Our Ahmedabad team will contact you shortly on 7990103698 / 9712857437.";
+        "Thank you! Your inquiry is saved in our system and WhatsApp (7990103698) has been opened.";
       contactFeedback.hidden = false;
     }
     contactForm.reset();
