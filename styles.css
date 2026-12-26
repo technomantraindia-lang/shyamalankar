@@ -943,7 +943,7 @@ a.top-bar__item:hover {
 
 /* Centered Curved Video Showcase */
 .collections-video-wrap {
-  max-width: 1120px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -959,7 +959,7 @@ a.top-bar__item:hover {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 540px;
+  max-height: 620px;
   object-fit: cover;
   border-radius: 26px;
 }
