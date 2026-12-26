@@ -51,36 +51,49 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (heroCarousel) {
+    const heroSlidesWrap = heroCarousel.querySelector(".hero-slides") || heroCarousel;
     if (window.location.protocol.startsWith("http")) {
       fetch(`data/banners.json?v=${Date.now()}`)
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((slides) => {
           if (!Array.isArray(slides) || !slides.length) return;
-          heroCarousel.querySelectorAll(".hero-slide").forEach((el) => el.remove());
+          heroSlidesWrap.querySelectorAll(".hero-slide").forEach((el) => el.remove());
           slides.forEach((b, i) => {
-            const art = document.createElement("article");
-            art.className = "hero-slide" + (i === 0 ? " is-active" : "");
-            art.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+            const slideEl = document.createElement("div");
+            slideEl.className = "hero-slide" + (i === 0 ? " is-active" : "");
+            slideEl.dataset.slide = String(i);
+            slideEl.setAttribute("aria-hidden", i === 0 ? "false" : "true");
             const safeImg = (b.image || "").replace(/"/g, "&quot;");
             const safeTitle = (b.title || "").replace(/</g, "&lt;");
             const safeEyebrow = (b.eyebrow || "").replace(/</g, "&lt;");
             const safeSub = (b.subtitle || "").replace(/</g, "&lt;");
             const safeBtn = (b.btn_text || "Explore Collections").replace(/</g, "&lt;");
             const safeLink = (b.btn_link || "#collections").replace(/"/g, "&quot;");
-            art.innerHTML = `
-              <img src="${safeImg}" alt="${safeTitle}" class="hero-slide__img" />
-              <div class="hero-slide__scrim"></div>
-              <div class="container hero-slide__content">
-                <div class="hero-copy hero-copy--dark">
-                  <span class="hero-eyebrow">${safeEyebrow}</span>
-                  <h1 class="hero-title">${safeTitle}</h1>
-                  <p class="hero-subtitle">${safeSub}</p>
-                  <div class="hero-actions">
-                    <a href="${safeLink}" class="btn btn--gold">${safeBtn} &rarr;</a>
+            const headingTag = i === 0 ? "h1" : "h2";
+            slideEl.innerHTML = `
+              <img src="${safeImg}" alt="${safeTitle}" class="hero__bg-img" />
+              <div class="hero__scrim" aria-hidden="true"></div>
+              <div class="container hero__content-wrap">
+                <div class="hero__content">
+                  <p class="hero__eyebrow">${safeEyebrow}</p>
+                  <${headingTag} class="hero__title">${safeTitle}</${headingTag}>
+                  <p class="hero__subtitle">${safeSub}</p>
+                  <div class="hero__actions">
+                    <a href="${safeLink}" class="btn btn--hero-primary">
+                      <span>${safeBtn}</span>
+                      <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>`;
-            heroCarousel.insertBefore(art, heroPrev || null);
+            if (heroSlidesWrap === heroCarousel) {
+              heroCarousel.insertBefore(slideEl, heroPrev || null);
+            } else {
+              heroSlidesWrap.appendChild(slideEl);
+            }
           });
           if (heroDotsWrap) {
             heroDotsWrap.innerHTML = slides
